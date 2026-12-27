@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Bloom logo: blue lotus</title>
+  <defs>
+    <path id="petal" d="M0 0 C-48 -60 -42 -152 0 -200 C42 -152 48 -60 0 0 Z"/>
+  </defs>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <g transform="translate(256 310)">
+    <!-- back petals -->
+    <use href="#petal" fill="#B7C8E2" transform="rotate(-62) scale(0.74)"/>
+    <use href="#petal" fill="#B7C8E2" transform="rotate(62) scale(0.74)"/>
+    <!-- middle petals -->
+    <use href="#petal" fill="#7F9DCB" fill-opacity="0.92" transform="rotate(-33) scale(0.88)"/>
+    <use href="#petal" fill="#7F9DCB" fill-opacity="0.92" transform="rotate(33) scale(0.88)"/>
+    <!-- front petal -->
+    <use href="#petal" fill="#4A6FA5" fill-opacity="0.95"/>
+    <!-- pollen heart of the blue lotus -->
+    <circle cx="0" cy="-6" r="9" fill="#E3C17A"/>
+    <!-- water lines -->
+    <path d="M-132 34 Q0 78 132 34" fill="none" stroke="#B7C8E2" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-78 66 Q0 92 78 66" fill="none" stroke="#D6E1F0" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

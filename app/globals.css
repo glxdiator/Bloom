@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mist: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-pond: #e6edf6;
+  --color-line: #d9e1ea;
+  --color-lotus: #4a6fa5;
+  --color-deep-water: #2c4466;
+  --color-ink: #1e2733;
+  --color-slate: #5e6b7a;
+  --color-sage: #7e9c8a;
+  --color-pollen: #c99a45;
+  --color-pollen-tint: #f7efdd;
+  --color-ember: #b5584e;
+  --color-ember-tint: #f6e4e1;
+
+  /* Mood scale, rough (1) to great (5): soft red to soft green. Used for the pickers and the 7-day chart. */
+  --color-mood-1: #d0766b;
+  --color-mood-2: #dc9a6a;
+  --color-mood-3: #d3b65f;
+  --color-mood-4: #94bb78;
+  --color-mood-5: #5fa47c;
+  --color-mood-1-tint: #f7e1de;
+  --color-mood-2-tint: #f8e8db;
+  --color-mood-3-tint: #f6efd8;
+  --color-mood-4-tint: #e6f0de;
+  --color-mood-5-tint: #dcefe3;
+
+  --font-heading: var(--font-literata), Georgia, serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-title: 22px;
+  --text-title--line-height: 30px;
+  --text-body: 17px;
+  --text-body--line-height: 26px;
+  --text-chat: 16px;
+  --text-chat--line-height: 24px;
+  --text-label: 15px;
+  --text-label--line-height: 20px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+
+  --radius-btn: 14px;
+  --radius-card: 20px;
+  --radius-corner: 6px;
+
+  --animate-in: fade-rise 350ms ease-out both;
+  --animate-fade: fade 350ms ease-out both;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-mist font-sans text-body text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-deep-water;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lotus);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(30 39 51 / 0.35);
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes petal {
+  from { opacity: 0; transform: var(--to) scale(0.2); }
+  to { opacity: var(--o, 1); transform: var(--to); }
+}
+
+.petal {
+  transform: var(--to);
+  opacity: var(--o, 1);
+}
+.lotus-open .petal {
+  animation: petal 900ms ease-out both;
+}
+.lotus-open .lotus-late {
+  animation: fade 600ms ease-out 1300ms both;
+}
+@keyframes ripple {
+  from { opacity: 0.55; transform: scale(0.55); }
+  to { opacity: 0; transform: scale(1.3); }
+}
+@keyframes live {
+  50% { opacity: 0.3; }
+}
+@keyframes ring {
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.04); }
+}
+
+/* Breathing lotus: petals turn around their base; the glow scales around its centre. */
+.breath-part {
+  transition-property: transform;
+}
+.glow,
+.ripple,
+.ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ripple {
+  animation: ripple 5s ease-out both;
+}
+.ring {
+  animation: ring 6s ease-in-out infinite;
+}
+.live-dot {
+  animation: live 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity !important;
+  }
+  .animate-in {
+    animation-name: fade;
+  }
+  .lotus-open .petal {
+    animation-name: fade;
+  }
+  .typing-dot {
+    animation: none !important;
+  }
+  .ripple,
+  .ring,
+  .live-dot {
+    animation: none !important;
+  }
+}
