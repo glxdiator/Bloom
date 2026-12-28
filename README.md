@@ -4,7 +4,7 @@
 
 Many young people already talk to AI about how they feel. Bloom is a prototype of what should happen next: when a chat gets heavy, it helps the person reach a real professional, and they decide what that professional sees.
 
-Our team built it at the E³UDRES² Hackathon 2026 in Timișoara, for the AI Ethics challenge.
+It was made at the E³UDRES² Hackathon 2026 in Timișoara, for the AI Ethics challenge. I was the team's only engineer and built the app. My teammates did all the non-technical work.
 
 ![Welcome screen, gentle check-in, handover options and exercises](docs/screens.png)
 
